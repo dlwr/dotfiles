@@ -1,1 +1,4 @@
 .config/zsh/.zshrc.local
+{{ if eq .chezmoi.os "windows" }}
+.claude/hooks
+{{ end }}
