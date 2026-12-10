@@ -26,7 +26,7 @@ fi
 case "$TERM_PROGRAM" in
     vscode)
         ACTIVATE_APP="com.microsoft.VSCode"
-        EXECUTE_CMD="open 'vscode://file$CWD'"
+        EXECUTE_CMD="open $(printf %q "vscode://file$CWD")"
         ;;
     Apple_Terminal)
         ACTIVATE_APP="com.apple.Terminal"
@@ -34,7 +34,7 @@ case "$TERM_PROGRAM" in
         ;;
     *)
         ACTIVATE_APP="com.microsoft.VSCode"
-        EXECUTE_CMD="open 'vscode://file$CWD'"
+        EXECUTE_CMD="open $(printf %q "vscode://file$CWD")"
         ;;
 esac
 
