@@ -2,3 +2,4 @@
 {{ if eq .chezmoi.os "windows" }}
 .claude/hooks
 {{ end }}
+.claude/skills/agent-browser/notion-auth.json
