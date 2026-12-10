@@ -1,5 +1,14 @@
 .config/zsh/.zshrc.local
+{{ if ne .chezmoi.os "darwin" }}
+.config/karabiner
+{{ end }}
 {{ if eq .chezmoi.os "windows" }}
 .claude/hooks
+.config/ghostty
+.config/herdr
+.config/tmux
+.config/zsh
+.zshenv
+.stCommitMsg
 {{ end }}
 .claude/skills/agent-browser/notion-auth.json
