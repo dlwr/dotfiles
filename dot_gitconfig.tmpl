@@ -1,8 +1,10 @@
 [user]
 	name = dlwr
 	email = yuta25.a.k.a.djbudo.a.k.a.dlwr@gmail.com
+{{- if eq .chezmoi.os "darwin" }}
 [commit]
-	template = /Users/yuta25/.stCommitMsg
+	template = ~/.stCommitMsg
+{{- end }}
 [column]
   ui = auto
 [branch]
@@ -32,17 +34,19 @@
   enabled = true
   autoupdate = true
 [core]
-	excludesfile = /Users/yuta25/.gitignore
+	excludesfile = ~/.gitignore
 [rebase]
   autoSquash = true
   autoStash = true
   updateRefs = true
+{{- if eq .chezmoi.os "darwin" }}
 [difftool "sourcetree"]
 	cmd = opendiff \"$LOCAL\" \"$REMOTE\"
 	path = 
 [mergetool "sourcetree"]
 	cmd = /Applications/Sourcetree.app/Contents/Resources/opendiff-w.sh \"$LOCAL\" \"$REMOTE\" -ancestor \"$BASE\" -merge \"$MERGED\"
 	trustExitCode = true
+{{- end }}
 [filter "lfs"]
 	clean = git-lfs clean -- %f
 	smudge = git-lfs smudge -- %f
